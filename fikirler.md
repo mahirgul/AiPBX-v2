@@ -26,6 +26,8 @@ Burası **fikir listesi**. Hiçbiri karara bağlanmadı, hiçbiri yazılmadı. O
 
 - **MCP.** Santralde MCP sunucuları tanımlanabilsin; AI ajanı bu sunucuların araçlarını (RAG gibi) kullanıp daha ayrıntılı bilgiye ulaşsın. Yetki ve zaman aşımı kararları gerekir.
 
+- **Ajan belleği (konuşma belleği).** Sesli AI ajanı, aynı arayanla daha önceki görüşmelerden önemli bilgileri hatırlasın: görüşmeyi özetle, kullanışlı gerçekleri çıkar, sonraki görüşmede yalnızca ilgili bağlamı modele ver (her seferinde bütün geçmişi göndermeden). Kendi içimizde, **yerel** yapılır; arama metinleri üçüncü taraf bir servise gönderilmez. Dikkat: kişisel veri (numara, isim, konuşma içeriği), saklama süresi ve silme hakkı, kuruluma ait bellek, arayanın bilgilendirilmesi/izni. MCP aracı ve bilgi tabanıyla aynı yoldan sunulabilir.
+
 ## Arayüz ve teknoloji
 
 - **Modern ön yüz (React gibi).** Canlı ekranlar (çağrı panosu, temsilci ekranı) için anlamlı. Arka yüzden bağımsız bir karar; arka yüz için Node, Go ya da başka bir şey olabilir.

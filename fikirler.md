@@ -6,6 +6,16 @@ Burası **fikir listesi**. Hiçbiri karara bağlanmadı, hiçbiri yazılmadı. O
 
 - **FreeSWITCH** (Asterisk'e alternatif). Beklenen kazanç: çok çekirdekli ölçekleme, yerleşik WebRTC ve konferans, olay soketiyle dışarıdan zengin kontrol. Bedel: bugünkü ses hattının (yapılandırma üretimi, AI ses ajanı, faks, kuyruklar) yeniden yazılması. Paket ve kurulum koşulları (kuruluma etkisi) önce doğrulanmalı.
 
+## Taşıma katmanı
+
+- **QUIC (isteğe bağlı taşıma).** Hedef: Wi-Fi ↔ 4G/5G geçişlerinde bağlantının kopmaması (connection migration) ve tek UDP 443 portu. Gerçekçi kapsam:
+  - Panel için HTTP/3: ucuz, kenardaki proxy ile; faydası orta.
+  - Kendi mobil uygulamalarımız için QUIC: asıl kazanç burada. Standart SIP telefonları ve operatör hatları QUIC konuşmaz, onlar TLS/UDP'de kalır.
+  - Her zaman **geri dönüş** (TCP/TLS 443, WSS): bazı kurumsal ağlar UDP 443'ü engeller.
+  - Ne Asterisk ne FreeSWITCH QUIC'i yerleşik konuşmaz; araya ağ geçidi gerekir (AiPBX-QUIC deneyi). Yani QUIC, FreeSWITCH seçmek için bir neden değil.
+  - WebRTC medyası QUIC üzerinden gitmez (DTLS-SRTP/UDP). "Media over QUIC" henüz oturmuş bir standart değil, izlenir.
+  - Taşıma katmanı soyut tasarlanır; QUIC bir seçenek, varsayılan değil.
+
 ## Ürün modeli
 
 - **Multi-tenant.** Tek kurulumda çok müşteri. `tenant` kavramı çekirdeğin en alt katmanında olmalı; sonradan eklemek neredeyse baştan yazmak demek. Başta tek müşteriyle çalışsa bile "tenant'a duyarlı" tasarlanır.

@@ -7,10 +7,10 @@ Early design and exploration for the next generation of [AiPBX](https://github.c
 ## Ideas under study
 
 - **A small core, everything else a module:** SIP, queues, users, the panel, menus and chat as plugins on a minimal core.
-- **MCP for AI agents:** MCP servers defined on the PBX, whose tools an AI agent can use (next to knowledge/RAG tools).
+- **MCP client for AI agents:** connect the PBX voice agent to configured external MCP servers for tools such as retrieval. The AiPBX v1 PBX MCP server already exposes selected PBX tools to external assistants.
 - **Stack choices decided by measurement,** not fashion: Asterisk or FreeSWITCH, MariaDB or PostgreSQL, a plain or a React front end.
 
-Ideas as they come: [fikirler.md](fikirler.md).
+See the [roadmap](ROADMAP.md) for the research process and [ideas](IDEAS.md) for the proposals.
 
 ## How decisions are made
 

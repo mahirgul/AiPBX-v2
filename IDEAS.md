@@ -24,9 +24,9 @@ Burası **fikir listesi**. Hiçbiri karara bağlanmadı, hiçbiri yazılmadı. O
 
 ## Yapay zekâ
 
-- **MCP.** Santralde MCP sunucuları tanımlanabilsin; AI ajanı bu sunucuların araçlarını (RAG gibi) kullanıp daha ayrıntılı bilgiye ulaşsın. Yetki ve zaman aşımı kararları gerekir.
+- **MCP istemcisi.** Santralde harici MCP sunucuları tanımlanabilsin; AI ajanı bu sunucuların araçlarını (RAG gibi) kullanıp daha ayrıntılı bilgiye ulaşsın. Yetki ve zaman aşımı kararları gerekir.
 
-- **Ajan belleği (konuşma belleği).** Sesli AI ajanı, aynı arayanla daha önceki görüşmelerden önemli bilgileri hatırlasın: görüşmeyi özetle, kullanışlı gerçekleri çıkar, sonraki görüşmede yalnızca ilgili bağlamı modele ver (her seferinde bütün geçmişi göndermeden). Kendi içimizde, **yerel** yapılır; arama metinleri üçüncü taraf bir servise gönderilmez. Dikkat: kişisel veri (numara, isim, konuşma içeriği), saklama süresi ve silme hakkı, kuruluma ait bellek, arayanın bilgilendirilmesi/izni. MCP aracı ve bilgi tabanıyla aynı yoldan sunulabilir.
+- **Ajan belleği (konuşma belleği).** Sesli AI ajanı, aynı arayanla daha önceki görüşmelerden önemli bilgileri hatırlasın: görüşmeyi özetle, kullanışlı gerçekleri çıkar, sonraki görüşmede yalnızca ilgili bağlamı modele ver (her seferinde bütün geçmişi göndermeden). Bellek yerel saklanır. Yerel STT ve LLM etkinse bu akış yerelde kalabilir. Bulut STT veya LLM etkinse, sağlayıcıya giden ses, metin ve bağlam dağıtıma göre ayrıca belgelenmeli. Caller ID yalnızca arama ipucu olarak kullanılmalı. Geçmiş görüşme bağlamını geri almak için doğrulanmış müşteri kimliği ve yetki gerekir. Dikkat: kişisel veri (numara, isim, konuşma içeriği), saklama süresi ve silme hakkı, kuruluma ait bellek, arayanın bilgilendirilmesi/izni. MCP aracı ve bilgi tabanıyla aynı yoldan sunulabilir.
 
 ## Arayüz ve teknoloji
 
